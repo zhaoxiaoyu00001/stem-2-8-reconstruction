@@ -9,7 +9,35 @@
  "invalid_ids": [],
  "element_counts_equal_id_cell_formula": 184,
  "element_counts_differ": 168,
- "local_reproduction": "not possible: official 352 test images are not present locally",
- "formula_input": "reduced formula of the question (generate_candidates(im,q)); compliance of using the formula is still unconfirmed (Final_Submission/submission_checklist.md)",
- "other_files_seen": "first 3 data rows of the sibling CSV (chuhui-computed per-sample SM rms and |da|,|db|,|dc|) were displayed once while checking file structure; not used for any decision"
+ "formula_input": "The official question text itself states the reduced chemical formula (\"The chemical formula is X. Generate atomic structure ...\"); it is part of the model input pair (image, question) by dataset design. answer/messages are not inputs.",
+ "other_files_seen": "first 3 data rows of the sibling CSV (chuhui-computed per-sample SM rms and |da|,|db|,|dc|) were displayed once while checking file structure; not used for any decision",
+ "dataset": {
+  "hf": "knc6/microscopygpt-c2db-stem",
+  "revision": "0db756fb10712364f3f870e17dea2ae18442ee37",
+  "last_modified": "2026-10-26T03:09:42Z",
+  "splits": {
+   "train": 3155,
+   "test": 352
+  },
+  "fields": [
+   "id",
+   "image",
+   "question",
+   "answer",
+   "messages"
+  ],
+  "license": "not stated in dataset card",
+  "gated": false,
+  "test_parquet_sha256": "201cf7642223d581acd99882147585457aa400621c59621974984029f003ea5d",
+  "train_parquet_sha256": "f42c8853b99fac8c1d114baa1621f220171a6e4ee7967cf0b0ce5538df2cdddd"
+ },
+ "id_check": {
+  "official_test_ids": 352,
+  "prediction_ids": 352,
+  "missing": 0,
+  "extra": 0,
+  "duplicates": 0
+ },
+ "question_formula_check": "reduced formula of every prediction equals the formula stated in the official question: 352/352",
+ "local_reproduction_status": "official test images now extracted (data/official_hf_c2db_stem/test_inputs); local re-inference possible but not needed if the existing file is accepted"
 }

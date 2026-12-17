@@ -1,0 +1,8 @@
+{
+ "train_answers": 3155,
+ "local_training_structures": 2209,
+ "common": 2209,
+ "element_order_mismatch": 0,
+ "max_lattice_diff": 0.0,
+ "max_frac_diff": 1.1102230246251565e-16
+}

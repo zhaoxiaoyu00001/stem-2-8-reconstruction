@@ -1,5 +1,5 @@
 {
- "status": "prepared, not executed: official test truth structures and test images are not present locally; permission to read test labels not yet confirmed",
+ "status": "frozen; answer parser validated on Train (2209/2209 identical); TEST answers not read yet, awaiting confirmation of permission",
  "structurematcher_normalised": {
   "implementation": "pymatgen.analysis.structure_matcher.StructureMatcher(stol=0.5, angle_tol=10, ltol=0.3).get_rms_dist(pred, target)[0]",
   "other_defaults": "primitive_cell=True, scale=True, attempt_supercell=False, allow_subset=False (pymatgen defaults)",
@@ -14,6 +14,28 @@
   "aggregates": "mean over registered; atom-pooled sqrt(sum n r^2 / sum n); median; counts >0.5 and >1 A; strict coverage over 352; full-sample risk with unregistered penalised at 0.25, 0.5, 1, 2 A (explicit assumptions, not official)"
  },
  "lattice": "|a|,|b|,|c| and alpha,beta,gamma MAE over 352 from raw predicted vs true cell parameters, no re-basing (also report re-based a as a diagnostic only)",
- "targets": {"lattice_a_MAE_A": 0.3, "structural_RMSD_A": 0.1},
- "unconfirmed": ["whether the official RMSD target is the normalised StructureMatcher value or Cartesian Angstrom", "penalty for unmatched predictions", "aggregation over 352", "use of the question formula as input", "submission file naming/schema"]
+ "targets": {
+  "lattice_a_MAE_A": 0.3,
+  "structural_RMSD_A": 0.1
+ },
+ "unconfirmed": [
+  "whether the official RMSD target is the normalised StructureMatcher value or Cartesian Angstrom",
+  "penalty for unmatched predictions",
+  "aggregation over 352",
+  "use of the question formula as input",
+  "submission file naming/schema"
+ ],
+ "jarvis_verified": {
+  "source": "atomgptlab/jarvis_leaderboard commit 7d38bb9d7e809f150dbb686e15a5f5f000f2dd8c, jarvis_leaderboard/rebuild.py L467-500 (get_metric_value, metric rmse, subcat AtomGen)",
+  "rmse": "mean of StructureMatcher(stol=0.5, angle_tol=10, ltol=0.3).get_rms_dist(pred, target)[0] over matched pairs only",
+  "normalised": true,
+  "unmatched": "None or exception -> skipped (no penalty); denominator = number matched",
+  "split": "test (benchmarks/AI/AtomGen/c2db_stem.json.zip)",
+  "lattice_a": "separate benchmark c2db_stem_a, metric mae (generic MAE branch): contributor submits a scalar per id; we use |predicted lattice vector 1|"
+ },
+ "evaluator": {
+  "file": "Phase_IX_Official_Test_Evaluation/evaluate.py",
+  "sha256": "4a6eebda92328f8e46a5fd338191dff438576ac93f3505c603d4275bd0a0b7ac",
+  "cartesian_scorer_sha256": "c0fb797ad02de8ae3b6be6c2f93508125587307c96eaf3c02adabd11a9c88de3"
+ }
 }

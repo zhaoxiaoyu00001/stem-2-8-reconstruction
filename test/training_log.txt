@@ -15,3 +15,8 @@
 09:06 bank-2 resources rebuilt: identical to f2.pkl/priors2.pkl; H3 bank0/1/2 equal chuhui h3_fold0/1/2 (max pred diff 0)
 09:15 Phase IX-C: generation of remaining 1409 kept paused; searched locally for official test images/truth: none found
 09:25 frozen model manifest + prediction manifest (chuhui 04 LightGBM picker 2209.jsonl: 352 unique ids, 0 invalid)
+09:19 HF dataset metadata: rev 0db756fb, train 3155, test 352; no license in card
+09:20 JARVIS rebuild.py L467-500 verified (commit 7d38bb9d): SM normalised rmse, matched-only mean
+09:30 test parquet sealed read-only; inputs extracted with column projection (pyarrow 26 in isolated .venv_hfread; pyarrow 19 cannot read size statistics)
+09:35 prediction ids == official test ids (0 missing/extra/dup); formula 352/352
+09:45 answer parser validated on Train: 2209/2209 identical (lattice diff 0, periodic frac diff 1e-16)

@@ -1,4 +1,15 @@
-# Phase IX 当前状态（2026-12-17 09:55 CST）
+# Phase IX 当前状态（2026-12-17 10:30，机器时区 -06:00）
+
+## Phase IX-E 官方测试一次性评价（详见 phase_ix_e_official_test/）
+- 冻结预测：independent_run_352.jsonl / submission_independent_run.csv.zip。选择依据是可复现性，不是测试成绩。
+- **主办方尚未回复测试答案访问权限，本次评价未获正式授权。** 预注册后只运行了一次。
+- 有效预测 352/352。
+- 晶格 a MAE 0.186 Å（分母 352）：**达到 < 0.3 Å**。
+- Cartesian RMSD：**未达到 < 0.1 Å**。
+  - 配准 343/352；配准子集均值 0.173 Å，中位数 0.115 Å；
+  - 严格 0.1 Å 命中 160/352。
+- JARVIS 归一化 RMSE 0.0389：无量纲，343 个匹配样本，匹配率 97.4%。
+- 不进行任何测试反馈；后续只用 Training OOF。
 
 ## Phase IX-D 冻结与独立推理
 - 冻结版 Final_Competition_Frozen.zip（sha256 6170c6c7…）；独立推理 352/352 完成；与 chuhui 预测 337/352 等价；答案仍封存。

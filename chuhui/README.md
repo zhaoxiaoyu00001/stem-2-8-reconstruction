@@ -52,6 +52,23 @@ Files: `results/official_table.csv`; each run's 352 predictions (`.jsonl`) and p
 
 ## What we did, step by step
 
+### Steps at a glance
+
+| # | Step | Code | Result (official test RMSE unless noted) |
+|---|---|---|---|
+| 1 | Rebuild the leaderboard scorer, measure team B3+H3 | `evaluation/` | Scorer reproduces leader (0.1101 vs 0.1098); B3+H3 = **0.0854** |
+| 2 | Analyse failures | `analysis/` | 65 of 78 bad answers differ only in heights / layer order, invisible in the image |
+| 3 | Forward-image check with the exact simulator | `candidates/forward_check.py` | Selection rule: 0.0854 to 0.0824 (small) |
+| 4 | Honest practice data: top-10 candidates per training image, answer hidden | `candidates/` | 22,090 labelled training candidates |
+| 5 | LightGBM picker, 55 image + chemistry features | `picker_lgbm/` | **0.0377** (Model 1) |
+| 6 | Leak checks | `picker_lgbm/` | Holdout 0.0939 to 0.0417; shuffled labels to 0.1205 |
+| 7 | Wire Model 1 into `predict.py` | `../runtime/16_learned_picker/` | End to end 0.0377; format validator passes |
+| 8 | CNN image-match features | `cnn_match/` | 0.0375 (no clear gain) |
+| 9 | Neural picker + height correction + physics losses, 6 encoders on 8 GPUs | `physnet/` | 0.0356 to 0.0375; **GNN + set 0.0356** (Model 2) |
+| 10 | Practice that matches the test's formula overlap | `candidates/build_sample_libs.py` | 0.0382 (no gain) |
+
+### Details
+
 **1. Measured the starting point with the official metric.**
 We rebuilt the leaderboard scorer and checked it against the leader's published number. Team B3+H3 scored
 0.0854 on the official test split. No one had measured it with the official metric before.

@@ -10,3 +10,8 @@
 08:57 consistency: rebuilt top-1 Cartesian rms equals old BH3 labels 772/772 (+28 both unregistered)
 08:57 round1 within-bank OOF training finished (~1 min)
 08:58 frozen 2209 forensics: root internal_count median 17671 / bagging 0.8 -> ~22089 rows = 2209 images x 10 candidates
+09:00 round1 frozen (SHA256SUMS)
+09:03 fullpool reuse started (800, all ranks, render top-100, 2 workers)
+09:06 bank-2 resources rebuilt: identical to f2.pkl/priors2.pkl; H3 bank0/1/2 equal chuhui h3_fold0/1/2 (max pred diff 0)
+09:15 Phase IX-C: generation of remaining 1409 kept paused; searched locally for official test images/truth: none found
+09:25 frozen model manifest + prediction manifest (chuhui 04 LightGBM picker 2209.jsonl: 352 unique ids, 0 invalid)

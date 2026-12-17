@@ -1,0 +1,97 @@
+{
+ "model": "B3 + H3 + LightGBM 2209 picker",
+ "selection": "Top-10 by B3 rank with 3D template; B3+H3 heights; argmax 2209 score, margin 0 (falls back to rank 1 only if scores tie)",
+ "features": "55 (features.json order); verified 0-diff reproduction (Phase_IX_Independent_Training/01_feature_reconstruction)",
+ "hyperparameters": {
+  "objective": "lambdarank",
+  "learning_rate": 0.03,
+  "num_leaves": 15,
+  "min_data_in_leaf": 30,
+  "feature_fraction": 0.8,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 1.0,
+  "rounds": 400,
+  "seed": 0,
+  "label_grades": "SM rms <.03/.06/.1/.2/.5"
+ },
+ "training_rows_inferred": "~22089 = 2209 Training images x 10 (root internal_count / bagging 0.8)",
+ "inference_resources": "full library f3.pkl, priors.pkl, thickness_regressor.joblib, full lib.json layer priors (as Validation replay)",
+ "github_repo_main_head": "30cf30b43561ba4acdeb1e96b13c0841807f9ed4",
+ "files": {
+  "lightgbm_2209": {
+   "path": "Phase_IX_Precision_Refined_LightGBM/00_frozen_baseline/picker_lgbm.joblib",
+   "sha256": "be8e882607591ccff5382ba421a3b676bade05382278736f573a5abdb215a8ac"
+  },
+  "lightgbm_2209_chuhui_copy": {
+   "path": "Chuhui_Integration_Audit/source/chuhui/models/picker/picker_lgbm.joblib",
+   "sha256": "be8e882607591ccff5382ba421a3b676bade05382278736f573a5abdb215a8ac"
+  },
+  "features_55": {
+   "path": "Phase_IX_Precision_Refined_LightGBM/00_frozen_baseline/features.json",
+   "sha256": "fdfd50e2cc4e6a82121c7fddded946ea1e60289f69fa2122ede67814fe643937"
+  },
+  "picker_source": {
+   "path": "Chuhui_Integration_Audit/source/runtime/16_learned_picker/picker.py",
+   "sha256": "e4b42d333e5fedbb964d89165cd3d77100544455911a09908eb2028f335c3a2c"
+  },
+  "forward_check": {
+   "path": "Chuhui_Integration_Audit/source/runtime/16_learned_picker/forward_check.py",
+   "sha256": "4dafa2d78011d7a72d0763ba7a8339517a6a67257f68431adb2c56007c4df44f"
+  },
+  "forward_dump": {
+   "path": "Chuhui_Integration_Audit/source/chuhui/candidates/forward_dump.py",
+   "sha256": "10aa11db3f8cd1bbcc8472a3b1cf4f2336c95043e443cb250fed2d487887d6e4"
+  },
+  "picker_train": {
+   "path": "Chuhui_Integration_Audit/source/chuhui/picker_lgbm/picker_train.py",
+   "sha256": "a7bdb3d20048924569e5246ee0048e8be68e49b28e0cc040c326070c21e67af8"
+  },
+  "h3_thickness_regressor": {
+   "path": "Final_Submission/runtime/06_thickness_regression/thickness_regressor.joblib",
+   "sha256": "e0eaee26beaaffa7171d1badd8be8b8a051cfd1902e822fdeb970515d3a2b3e1"
+  },
+  "b3_weights": {
+   "path": "Final_Submission/runtime/00_baseline/weights.json",
+   "sha256": "2a34290938edcd4bbda7983389fc98072c5695e3f1d39a181a6ebef68a7974f7"
+  },
+  "template_lib": {
+   "path": "Final_Submission/runtime/00_baseline/lib.json",
+   "sha256": "6a4a685863a5bf1ad4f7891fc8fc16721d651842e1bb60a7e160c189a5bba7d4"
+  },
+  "library_full_f3": {
+   "path": "Final_Submission/runtime/00_baseline/models/f3.pkl",
+   "sha256": "5b8d01492194e104e4820daab0eda79e9b854110ff44aebcc39abfe7f5d4a681"
+  },
+  "physics_priors_full": {
+   "path": "Final_Submission/runtime/00_baseline/models/priors.pkl",
+   "sha256": "8cbba03ac9a3d1bccc2c8a393098854e08e12c474d560c18511bd66aec841c05"
+  },
+  "generator": {
+   "path": "Final_Submission/runtime/00_baseline/joint_candidate_generator.py",
+   "sha256": "a69da80b212652e6618bd45a5850abdb04d6c651aba7f7af317a256b2916a07a"
+  },
+  "ranking": {
+   "path": "Final_Submission/runtime/00_baseline/joint_candidate_ranking.py",
+   "sha256": "e229c9cc6b72b746d0d851d32797b9386a4b2f7233943dde818d581fdada74f4"
+  },
+  "api": {
+   "path": "Final_Submission/runtime/00_baseline/api.py",
+   "sha256": "75bd4439dffed0452bb95a0369bbbcc07777fec32ca9ea7e8515f872671889fa"
+  },
+  "physical_only": {
+   "path": "Final_Submission/runtime/15_integrated_prediction/physical_only.py",
+   "sha256": "c87f02559a517283d1f822d52a82f54eb6ba73bc0fc67bf6da19c887ae4c62dc"
+  },
+  "engine": {
+   "path": "Final_Submission/runtime/15_integrated_prediction/engine.py",
+   "sha256": "635788df31da7c605540f8cc792c6c9d8eea3c67c9b270fc9cde284135ed5244"
+  },
+  "pool_h3": {
+   "path": "Final_Submission/runtime/10_ML2_candidate_pool/pool.py",
+   "sha256": "b4c523ba9a44faf705a13d51559f2add84a373cc51f31656f45229dec2032047"
+  }
+ },
+ "frozen_at": "2026-12-17",
+ "rule": "No change to any of these files based on test results."
+}

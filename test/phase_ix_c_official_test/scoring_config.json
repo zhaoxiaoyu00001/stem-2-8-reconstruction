@@ -1,0 +1,19 @@
+{
+ "status": "prepared, not executed: official test truth structures and test images are not present locally; permission to read test labels not yet confirmed",
+ "structurematcher_normalised": {
+  "implementation": "pymatgen.analysis.structure_matcher.StructureMatcher(stol=0.5, angle_tol=10, ltol=0.3).get_rms_dist(pred, target)[0]",
+  "other_defaults": "primitive_cell=True, scale=True, attempt_supercell=False, allow_subset=False (pymatgen defaults)",
+  "unit": "dimensionless, normalised by (V/N)^(1/3); never reported as Angstrom",
+  "aggregation": "JARVIS/chuhui official_score.py: mean over matched only; report matched, unmatched, match rate and denominator 352 separately"
+ },
+ "cartesian": {
+  "implementation": "Final_Submission/runtime/10_ML2_candidate_pool/cartesian.py score() (sha256 identical to frozen copy)",
+  "definition": "finite integer re-basing (det +-1, entries -2..2, Gram rel. error <4.5%), global alignment, common z sign, same-element one-to-one Hungarian assignment; rms = sqrt(mean |dr|^2) in Angstrom; xy/z components share the same correspondence",
+  "registered": "an assignment exists (lattice basis found and same element multiset)",
+  "strict_hit": "c error <5% and max site displacement <=0.25 A and rms <0.1 A",
+  "aggregates": "mean over registered; atom-pooled sqrt(sum n r^2 / sum n); median; counts >0.5 and >1 A; strict coverage over 352; full-sample risk with unregistered penalised at 0.25, 0.5, 1, 2 A (explicit assumptions, not official)"
+ },
+ "lattice": "|a|,|b|,|c| and alpha,beta,gamma MAE over 352 from raw predicted vs true cell parameters, no re-basing (also report re-based a as a diagnostic only)",
+ "targets": {"lattice_a_MAE_A": 0.3, "structural_RMSD_A": 0.1},
+ "unconfirmed": ["whether the official RMSD target is the normalised StructureMatcher value or Cartesian Angstrom", "penalty for unmatched predictions", "aggregation over 352", "use of the question formula as input", "submission file naming/schema"]
+}

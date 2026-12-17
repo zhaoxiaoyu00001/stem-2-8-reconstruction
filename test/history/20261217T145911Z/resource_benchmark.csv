@@ -1,0 +1,7 @@
+resource,value,unit,notes
+validation_samples,473,samples,local proxy set
+top10_unique_candidates,4726,candidates,deduplicated diagnostic pool
+union_unique_candidates,96547,candidates,deduplicated diagnostic pool
+phase_ix_archive_size,16453431,bytes,local archive
+max_candidate_processes,2,processes,policy
+math_library_threads,1,threads,policy

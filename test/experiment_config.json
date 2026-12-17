@@ -1,14 +1,74 @@
 {
-  "phase": "IX",
-  "dataset_scope": "local validation only",
-  "validation_samples": 473,
-  "training_formula_condition": true,
-  "primary_model": "B3+H3 + LightGBM 2209",
-  "rmsd_unit": "angstrom",
-  "strict_threshold_angstrom": 0.1,
-  "candidate_pool_deduplication": "same-cell metric basis, species, periodic xy, centered z fingerprint",
-  "thread_limits": {"OMP_NUM_THREADS": 1, "OPENBLAS_NUM_THREADS": 1, "MKL_NUM_THREADS": 1, "NUMEXPR_NUM_THREADS": 1},
-  "official_test_labels_used": false,
-  "official_test_data_uploaded": false,
-  "api_keys_uploaded": false
+ "phase": "IX-A",
+ "date": "2026-12-17",
+ "hardware": "8-core Intel i9, 32 GB",
+ "threads": {
+  "blas": 1,
+  "lightgbm": 4,
+  "generation_processes": 2
+ },
+ "folds": {
+  "round1": "outer = sha256(formula)%3 bank (shipped libraries); within-bank GroupKFold(3) by reduced formula; banks 0,1 (400+400)",
+  "stageA": "5-fold formula-grouped (02_fold_isolation/folds.csv), fully nested resources; paused"
+ },
+ "excluded": {
+  "controls_50": "B3 weight calibration samples (00_baseline/cv.json) excluded from OOF rows"
+ },
+ "features": "F55: exact frozen-2209 definition (verified 0-diff); layer priors rebuilt per bank",
+ "labels": {
+  "cartesian": "Final_Submission/runtime/10_ML2_candidate_pool/cartesian.py score()",
+  "sm": "pymatgen StructureMatcher(stol=.5,angle_tol=10,ltol=.3).get_rms_dist()[0] (dimensionless)"
+ },
+ "models": {
+  "R_SM": {
+   "objective": "lambdarank",
+   "metric": "ndcg",
+   "ndcg_eval_at": [
+    1
+   ],
+   "learning_rate": 0.03,
+   "num_leaves": 15,
+   "min_data_in_leaf": 30,
+   "feature_fraction": 0.8,
+   "bagging_fraction": 0.8,
+   "bagging_freq": 1,
+   "lambda_l2": 1.0,
+   "verbose": -1,
+   "label_gain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "num_threads": 4,
+   "seed": 0,
+   "deterministic": true,
+   "force_row_wise": true
+  },
+  "R_CART": "same as R_SM, grades from Cartesian rms with same cut points",
+  "RISK": {
+   "params": {
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_data_in_leaf": 30,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "verbose": -1,
+    "num_threads": 4,
+    "seed": 0,
+    "deterministic": true,
+    "force_row_wise": true
+   },
+   "penalty_A": 1.0
+  },
+  "GAIN": "regressor of rms improvement vs inner-OOF R_SM pick; switch if gain>0 and p_reg>=0.5"
+ },
+ "lightgbm": "4.7.0",
+ "seed": 0,
+ "no_validation_tuning": true,
+ "no_test_access": true
 }

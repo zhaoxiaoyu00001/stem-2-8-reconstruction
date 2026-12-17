@@ -1,11 +1,15 @@
-# Leakage audit
+# 数据泄漏审计（Phase IX-A）
 
-- Official test labels were not used.
-- Official test data are not included in this directory.
-- Validation ground-truth labels were used only for local evaluation and diagnostics.
-- The sample ID was not used as a hidden full-cell stoichiometry feature.
-- Large candidate databases and model weights are excluded.
-- The frozen LightGBM audit found the historical training cache is insufficient to certify every original fold-out provenance claim. New promotion decisions therefore require a separately verified fold-out training cache.
-- Oracle values are diagnostics selected with ground-truth evaluation and must not be described as prediction performance.
-
-Last reviewed: 2026-12-17
+| 项 | 结论 |
+|---|---|
+| 测试集 | 未读取正式测试集或其标签 |
+| Validation | 只用于特征/流水线复现核对（不读标签），不用于调参或阈值 |
+| 2209 训练规模 | 冻结 booster 树根计数反推约 22089 行 = 2209 张训练图 × 10 候选；2209 是独立 Training 样本数，不是模板库规模（库 259–273 模板） |
+| 原 2209 OOF | forward_dump.py OOF=1：sha256(formula)%3 折库 + 折内 H3 + 折内层序先验；最终模型用全部 2209 训练，因此对这些训练样本是样本内，不能作 OOF 基准 |
+| 旧 800 缓存 | bank 0：f0 库、priors0、thickness_regressor（fold≠0 拟合）；bank 1：f1、priors1、height_f1（fold≠1）。外层 3 折隔离成立 |
+| 第一轮 OOF | 只在同一 bank 内按化学式 GroupKFold(3)。bank b 的所有行使用排除整个 bank b 的资源，因此 bank b 留出折结构不会进入任何训练行资源。800 个样本中 800 个审计通过 |
+| 同一缓存在 5 折方案下 | 不合格：5 折与 3 bank 交叉，旧库含同折其他化学式 |
+| B3 权重 weights.json | 由 50 个对照训练样本真值网格选择；这 50 个不在 800 中，也被排除在所有 OOF 行之外。全局 10 个权重的残余依赖无法消除，已记录 |
+| 隐藏库查找 | physical_only/joint_candidate_ranking 按 d['fold'] 读取 km 与模板频次；新驱动显式注入，避免静默混用 |
+| 标签 | Cartesian(Å) 与 SM(无量纲) 分列存储，不混用；未配准保留独立状态 |
+| frozen2209 在 800 上的结果 | 样本内（训练过这些样本），只作参考，不作对照结论 |

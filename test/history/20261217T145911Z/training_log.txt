@@ -1,0 +1,7 @@
+2026-12-17 Phase IX
+- Audited frozen B3+H3 + LightGBM baseline.
+- Recomputed expanded candidate diagnostics from existing caches.
+- Evaluated F2 role and F3 constrained height experiments.
+- Verified 473 baseline and 473 experimental prediction records.
+- F3 was not promoted because total Cartesian error increased.
+- No official test labels or new large-scale candidate generation used.

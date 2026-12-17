@@ -1,0 +1,7 @@
+experiment,model,candidates,comparable,mean_cartesian_rmsd_A,atom_weighted_rmsd_A,strict_below_0_1_count,unmatched,status
+baseline,B3+H3+LightGBM,473,462,0.185273,0.324324,231,11,frozen
+role_refinement,F2_role,473,462,0.185301,0.324373,231,11,not_promoted
+height_refinement,F3_z,473,462,0.186296,0.325235,233,11,not_promoted
+top10_oracle,diagnostic,473,467,0.144448,0.240087,261,6,oracle_only
+union_oracle,diagnostic,473,468,0.099794,0.197242,349,5,oracle_only
+expanded_oracle_with_P2,diagnostic,473,468,0.099188,0.196902,351,5,oracle_only

@@ -1,7 +1,12 @@
-2026-12-17 Phase IX
-- Audited frozen B3+H3 + LightGBM baseline.
-- Recomputed expanded candidate diagnostics from existing caches.
-- Evaluated F2 role and F3 constrained height experiments.
-- Verified 473 baseline and 473 experimental prediction records.
-- F3 was not promoted because total Cartesian error increased.
-- No official test labels or new large-scale candidate generation used.
+2026-12-17 Phase IX-A (Asia/Shanghai)
+08:00-08:20 inventory; F55 check1 473/473 frozen Validation candidate sets: max feature diff 8.9e-16, score diff 0, picks 473/473
+08:20-08:36 end-to-end replay of 20 Validation images: ids/lattice/frac/fwd/F55 diff 0, picks 20/20 (after fixing hidden km/frequency lookup)
+08:36 resource rebuild check (bank 0): library/physics priors/H3 identical to shipped f0.pkl/priors0.pkl/thickness_regressor
+08:37-08:38 15 fold-isolated resource sets built (70 s)
+08:38-08:47 Stage A: 20 samples x 5 nested versions generated, 0 errors, ~34 s/sample
+08:47 user: pause 2209 expansion (deadline); switch to reuse of existing 800 caches
+08:48 B3_score recovery formula verified on Validation features (max diff 2.3e-8)
+08:50-08:56 reuse800: 800/800 samples, 8000 top-10 B3+H3 rows, F55 + Cartesian + SM labels, 0 errors, 0.91 s/sample
+08:57 consistency: rebuilt top-1 Cartesian rms equals old BH3 labels 772/772 (+28 both unregistered)
+08:57 round1 within-bank OOF training finished (~1 min)
+08:58 frozen 2209 forensics: root internal_count median 17671 / bagging 0.8 -> ~22089 rows = 2209 images x 10 candidates

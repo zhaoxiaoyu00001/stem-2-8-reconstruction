@@ -1,7 +1,8 @@
-experiment,model,candidates,comparable,mean_cartesian_rmsd_A,atom_weighted_rmsd_A,strict_below_0_1_count,unmatched,status
-baseline,B3+H3+LightGBM,473,462,0.185273,0.324324,231,11,frozen
-role_refinement,F2_role,473,462,0.185301,0.324373,231,11,not_promoted
-height_refinement,F3_z,473,462,0.186296,0.325235,233,11,not_promoted
-top10_oracle,diagnostic,473,467,0.144448,0.240087,261,6,oracle_only
-union_oracle,diagnostic,473,468,0.099794,0.197242,349,5,oracle_only
-expanded_oracle_with_P2,diagnostic,473,468,0.099188,0.196902,351,5,oracle_only
+dataset,metric_note,model,N,registered,unregistered,strict_hits,mean_rms,pooled_rms,gt1,mean_raw_a,sm_matched,mean_sm,switched,common,mean_delta,improved,worse,sum_delta
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,B3top1,800,772,28,305,0.45029,0.757713,139,0.182008,728,0.086339,0,772,0.0,0,0,0.0
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,frozen2209_insample,800,783,17,390,0.144276,0.207399,3,0.168097,793,0.03568,313,771,-0.307904,250,39,-237.394039
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,R_SM,800,773,27,359,0.160913,0.236656,4,0.176105,782,0.039173,307,768,-0.289679,228,58,-222.473489
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,R_CART,800,776,24,363,0.163341,0.25591,6,0.175839,783,0.039279,308,769,-0.287902,223,60,-221.396316
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,RISK,800,771,29,343,0.168599,0.251817,5,0.177955,778,0.040991,422,761,-0.284668,259,124,-216.632648
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,GAIN,800,775,25,348,0.162947,0.239535,6,0.176247,784,0.040151,391,767,-0.28798,257,106,-220.88071
+Training800_within_bank_OOF,Cartesian A on registered; strict hit=matched&rms<0.1; SM dimensionless,oracle_top10,800,793,7,437,0.128424,0.185078,2,0.166402,791,0.031317,424,772,-0.324572,399,0,-250.569425

@@ -1,34 +1,18 @@
-# Current status
+# Phase IX-A 当前状态（2026-12-17 09:00 CST）
 
-Updated: 2026-12-17
+## 已完成
+- Task 1 资源盘点、依赖关系（本地 00_resource_inventory/inventory.md）
+- Task 2 55 维特征独立复现：0 误差（见 research_summary.md）
+- 5 折化学式分组与 15 套严格隔离资源（库/物理先验/H3/层序先验），已验证可精确复现已发布 bank-0 资源
+- Stage A：20 样本 × 5 嵌套版本生成完毕，用于成本测试；**按用户指示暂停扩大到 2209**
+- 800 样本旧缓存复用：F55 + Cartesian + SM 标签重建完成（800/800，0 错误）
+- 第一轮库内严格 OOF 训练（800 样本）：2209 复刻排序器、Cartesian 分级排序器、未配准风险、改善量模型
 
-## Frozen baseline
+## 运行状态
+无后台计算。冻结模型、原始数据未改动。未读取正式测试集，未用 Validation 调参。
 
-The current retained model is B3+H3 with Chuhui's LightGBM 2209 candidate ranker. Results are local Validation proxy results under the known reduced-formula condition.
-
-| Metric | Result |
-|---|---:|
-| Lattice a MAE | 0.1734 Å |
-| Lattice c MAE | 0.2179 Å |
-| Comparable mean Cartesian RMSD | 0.1853 Å |
-| Atom-weighted pooled RMSD | 0.3243 Å |
-| In-plane RMSD | 0.0565 Å |
-| Out-of-plane RMSD | 0.1517 Å |
-| RMSD > 1 Å | 12 |
-| Unmatched structures | 11 |
-| Strict RMSD < 0.1 Å coverage | 48.84% |
-| Complete valid prediction rate | 100% |
-
-## Phase IX findings
-
-The expanded candidate pool contains useful lower-error structures. Its diagnostic Oracle is 0.0998 Å over 468 comparable samples, with 5 unresolved samples. This is an Oracle diagnostic and is not an actual prediction score.
-
-The tested Wyckoff-constrained height residual refinement increased the number of strict hits by two, but increased total and mean Cartesian error. It is therefore retained as an experiment and not promoted.
-
-## Current decision
-
-Keep B3+H3 + LightGBM as the fallback and primary model. Continue only with leakage-audited, Training-selected ranking or refinement changes.
-
-## Limitations
-
-The official scoring implementation and allowed inference inputs remain to be confirmed. All reported results are local proxy evaluations.
+## 问题
+- 本地不存在 2209 样本训练候选缓存（全部 pred 缓存并集 = 已有 800）。原训练 dump/pick_train.parquet 只在 chuhui 服务器上。
+- 旧 800 缓存只满足 sha256%3 库内严格隔离，不满足任意 5 折嵌套隔离。
+- NEXT_TASK.md 在仓库任何分支均未找到。
+- Phase VIII F2 角色库/配位图库缺 fold 2 键，未纳入。

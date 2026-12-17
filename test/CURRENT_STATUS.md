@@ -1,5 +1,8 @@
 # Phase IX 当前状态（2026-12-17 09:55 CST）
 
+## Phase IX-D 冻结与独立推理
+- 冻结版 Final_Competition_Frozen.zip（sha256 6170c6c7…）；独立推理 352/352 完成；与 chuhui 预测 337/352 等价；答案仍封存。
+
 ## Phase IX-C 官方测试评价
 - 官方数据集：HF knc6/microscopygpt-c2db-stem @0db756fb（Train 3155 / Test 352；字段 id, image, question, answer, messages；数据集卡无许可声明）。
 - Test 输入已隔离：只抽取 id/question/image。answer/messages 未载入。question 本身给出约简化学式（官方输入）。

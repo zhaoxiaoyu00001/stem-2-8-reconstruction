@@ -25,3 +25,6 @@
 09:29:52 Final_Competition_Frozen frozen; zip 37,857,586 B sha256 6170c6c7...; extracted copy verified (SHA256SUMS, 5/5 Validation picks identical, 352-row submission validates)
 09:31 Independent_Test_Evaluation built; test answers moved to eval_only (read-only)
 09:32 independent 352-sample blind inference started (2 workers)
+10:09 independent inference done 352/352, 0 errors, 11.5 s/sample; frozen sha256 63c044ad...
+10:11 consistency vs chuhui run: 337/352 equivalent (335 identical + 2 atom-order), 15 differ (candidate-generation difference, unresolved)
+10:12 submission ZIP from independent run validated (352 rows), sha256 2ec71f7c...

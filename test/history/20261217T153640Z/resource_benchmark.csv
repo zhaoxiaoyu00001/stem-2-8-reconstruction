@@ -1,0 +1,4 @@
+stage,samples,units,front_s,generate_s,rank_s,h3_s,render_s,feature_s,label_s,per_sample_total_s,peak_rss_MB,processes,note
+StageA_5fold_nested_generation,20,100,10.0141,1.2712,0.1583,0.0139,3.3143,,,33.8628,920.1,2,front once per sample; generate+render top-100 for 5 versions
+Reuse800_F55_rebuild,800,800,0.0,0.0,0.0,0.0103,0.3021,0.0138,0.3773,0.9139,912.8,2,load 0.210 s; wall 6m27s for 800
+Validation_end_to_end_replay_check,20,20,12.68,1.566,0.164,0.017,0.35,,,14.8,723.0,1,"top-10 render, full library; no labels"

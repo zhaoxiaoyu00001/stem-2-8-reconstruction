@@ -20,3 +20,8 @@
 09:30 test parquet sealed read-only; inputs extracted with column projection (pyarrow 26 in isolated .venv_hfread; pyarrow 19 cannot read size statistics)
 09:35 prediction ids == official test ids (0 missing/extra/dup); formula 352/352
 09:45 answer parser validated on Train: 2209/2209 identical (lattice diff 0, periodic frac diff 1e-16)
+(note) times in earlier entries are local machine time (-06:00), not Asia/Shanghai
+09:24 fullpool reuse paused cleanly at 562/800 (STOP file) to free CPU
+09:29:52 Final_Competition_Frozen frozen; zip 37,857,586 B sha256 6170c6c7...; extracted copy verified (SHA256SUMS, 5/5 Validation picks identical, 352-row submission validates)
+09:31 Independent_Test_Evaluation built; test answers moved to eval_only (read-only)
+09:32 independent 352-sample blind inference started (2 workers)

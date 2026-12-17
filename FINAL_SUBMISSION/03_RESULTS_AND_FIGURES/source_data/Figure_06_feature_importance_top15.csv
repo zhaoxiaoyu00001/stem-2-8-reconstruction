@@ -1,0 +1,16 @@
+feature,split,gain_share
+fit_rmse_d1,136,0.18981
+B3_rank,118,0.11465
+cnt_sig_col,114,0.1067
+p_sig_col_dmin,135,0.09547
+p_sig_col,252,0.06582
+h_d1,502,0.04733
+fit_rmse_dmin,174,0.03976
+outer_col,236,0.03296
+fwd_nrmse_d1,217,0.03244
+fwd_nrmse_dmin,255,0.03082
+image_term_d1,9,0.02823
+rank_in,28,0.02691
+outer_halogen,137,0.01711
+c,309,0.01378
+h,282,0.0135

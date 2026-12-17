@@ -1,0 +1,104 @@
+{
+ "N_failure_samples": 31,
+ "N_controls": 10,
+ "groups": {
+  "r05_1": 17,
+  "control_lt005": 10,
+  "unregistered": 9,
+  "gt1": 5
+ },
+ "failure_class": {
+  "generation": 26,
+  "evaluator_correspondence": 3,
+  "selection": 2
+ },
+ "failure_subclass": {
+  "generation/continuous_parameters": 12,
+  "generation/prototype_or_orbit_roles_absent": 9,
+  "generation/layer_order_absent": 3,
+  "evaluator_correspondence/equivalent_structure_not_registered": 3,
+  "selection/picker_top10_has_strict_hit": 2,
+  "generation/lattice_or_cell_basis_absent": 2
+ },
+ "class_by_group": {
+  "gt1": {
+   "generation/prototype_or_orbit_roles_absent": 3,
+   "generation/continuous_parameters": 1,
+   "selection/picker_top10_has_strict_hit": 1
+  },
+  "r05_1": {
+   "generation/continuous_parameters": 10,
+   "generation/prototype_or_orbit_roles_absent": 4,
+   "generation/layer_order_absent": 2,
+   "selection/picker_top10_has_strict_hit": 1
+  },
+  "unregistered": {
+   "evaluator_correspondence/equivalent_structure_not_registered": 3,
+   "generation/prototype_or_orbit_roles_absent": 2,
+   "generation/lattice_or_cell_basis_absent": 2,
+   "generation/layer_order_absent": 1,
+   "generation/continuous_parameters": 1
+  }
+ },
+ "physical_tags": {
+  "thickness_only": 10,
+  "column_stacking": 7,
+  "beam_multiplicity": 2,
+  "cell_size": 7,
+  "light_element_columns": 7,
+  "in_plane_registry": 1
+ },
+ "projection_identifiability": {
+  "projection_degenerate": 14,
+  "information_present_model_limitation": 12,
+  "inconclusive": 3,
+  "no_truth_image_frame": 2
+ },
+ "oracle_ORACLE_uses_truth": {
+  "top10_any_registered": 28,
+  "top10_any_strict_hit": 4,
+  "top10_any_rms_lt_0p1": 5,
+  "pool_any_strict_hit": 4,
+  "pool_strict_hit_only_outside_top10": 0,
+  "pool_best_rms_lt_0p2": 11,
+  "pool_any_prototype": 21,
+  "pool_any_orbit_roles": 22,
+  "pool_any_layer_seq": 28,
+  "pool_any_prototype_and_layer": 18,
+  "top10_any_prototype": 17,
+  "denominator": 31
+ },
+ "controls": {
+  "obs_nrmse_truth_mean": 0.0838967682012291,
+  "obs_nrmse_pred_mean": 0.08749990006845257,
+  "sim_ssim_mean": 0.9840739843356019,
+  "sim_nrmse_mean": 0.03478283570443193
+ },
+ "projection_metrics_by_identifiability": {
+  "inconclusive": {
+   "n": 3,
+   "sim_ssim_mean": 0.9434587729867032,
+   "sim_nrmse_mean": 0.10293770326297806,
+   "obs_nrmse_truth_mean": 0.11547800943528823,
+   "obs_nrmse_pred_mean": 0.10636461160721977
+  },
+  "information_present_model_limitation": {
+   "n": 12,
+   "sim_ssim_mean": 0.742254083179005,
+   "sim_nrmse_mean": 0.2606943660272365,
+   "obs_nrmse_truth_mean": 0.0932985077145481,
+   "obs_nrmse_pred_mean": 0.27626389557508263
+  },
+  "projection_degenerate": {
+   "n": 14,
+   "sim_ssim_mean": 0.984198105849077,
+   "sim_nrmse_mean": 0.04014809221199362,
+   "obs_nrmse_truth_mean": 0.07796341009128714,
+   "obs_nrmse_pred_mean": 0.08375714239156269
+  }
+ },
+ "reproduction": {
+  "pools_reconstructed": 41,
+  "top10_ids_scores_pick_bit_identical": 41
+ }
+}

@@ -1,0 +1,30 @@
+2026-12-17 Phase IX-A (Asia/Shanghai)
+08:00-08:20 inventory; F55 check1 473/473 frozen Validation candidate sets: max feature diff 8.9e-16, score diff 0, picks 473/473
+08:20-08:36 end-to-end replay of 20 Validation images: ids/lattice/frac/fwd/F55 diff 0, picks 20/20 (after fixing hidden km/frequency lookup)
+08:36 resource rebuild check (bank 0): library/physics priors/H3 identical to shipped f0.pkl/priors0.pkl/thickness_regressor
+08:37-08:38 15 fold-isolated resource sets built (70 s)
+08:38-08:47 Stage A: 20 samples x 5 nested versions generated, 0 errors, ~34 s/sample
+08:47 user: pause 2209 expansion (deadline); switch to reuse of existing 800 caches
+08:48 B3_score recovery formula verified on Validation features (max diff 2.3e-8)
+08:50-08:56 reuse800: 800/800 samples, 8000 top-10 B3+H3 rows, F55 + Cartesian + SM labels, 0 errors, 0.91 s/sample
+08:57 consistency: rebuilt top-1 Cartesian rms equals old BH3 labels 772/772 (+28 both unregistered)
+08:57 round1 within-bank OOF training finished (~1 min)
+08:58 frozen 2209 forensics: root internal_count median 17671 / bagging 0.8 -> ~22089 rows = 2209 images x 10 candidates
+09:00 round1 frozen (SHA256SUMS)
+09:03 fullpool reuse started (800, all ranks, render top-100, 2 workers)
+09:06 bank-2 resources rebuilt: identical to f2.pkl/priors2.pkl; H3 bank0/1/2 equal chuhui h3_fold0/1/2 (max pred diff 0)
+09:15 Phase IX-C: generation of remaining 1409 kept paused; searched locally for official test images/truth: none found
+09:25 frozen model manifest + prediction manifest (chuhui 04 LightGBM picker 2209.jsonl: 352 unique ids, 0 invalid)
+09:19 HF dataset metadata: rev 0db756fb, train 3155, test 352; no license in card
+09:20 JARVIS rebuild.py L467-500 verified (commit 7d38bb9d): SM normalised rmse, matched-only mean
+09:30 test parquet sealed read-only; inputs extracted with column projection (pyarrow 26 in isolated .venv_hfread; pyarrow 19 cannot read size statistics)
+09:35 prediction ids == official test ids (0 missing/extra/dup); formula 352/352
+09:45 answer parser validated on Train: 2209/2209 identical (lattice diff 0, periodic frac diff 1e-16)
+(note) times in earlier entries are local machine time (-06:00), not Asia/Shanghai
+09:24 fullpool reuse paused cleanly at 562/800 (STOP file) to free CPU
+09:29:52 Final_Competition_Frozen frozen; zip 37,857,586 B sha256 6170c6c7...; extracted copy verified (SHA256SUMS, 5/5 Validation picks identical, 352-row submission validates)
+09:31 Independent_Test_Evaluation built; test answers moved to eval_only (read-only)
+09:32 independent 352-sample blind inference started (2 workers)
+10:09 independent inference done 352/352, 0 errors, 11.5 s/sample; frozen sha256 63c044ad...
+10:11 consistency vs chuhui run: 337/352 equivalent (335 identical + 2 atom-order), 15 differ (candidate-generation difference, unresolved)
+10:12 submission ZIP from independent run validated (352 rows), sha256 2ec71f7c...

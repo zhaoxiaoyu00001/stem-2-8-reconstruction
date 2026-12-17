@@ -1,0 +1,9 @@
+none mlp fit 2840 holdout 315 final
+ep  1    5s train[rank=2.1516 height=0.0503 overlap=0.0001 bond=0.0247] 
+ep 10    4s train[rank=1.3747 height=0.0497 overlap=0.0001 bond=0.0246] 
+ep 20    5s train[rank=1.3279 height=0.0494 overlap=0.0001 bond=0.0246] 
+ep 30    9s train[rank=1.2996 height=0.0490 overlap=0.0001 bond=0.0247] 
+ep 40    9s train[rank=1.2806 height=0.0486 overlap=0.0001 bond=0.0246] 
+ep 50    5s train[rank=1.2691 height=0.0481 overlap=0.0001 bond=0.0246] 
+ep 60    4s train[rank=1.2639 height=0.0483 overlap=0.0001 bond=0.0247] 
+done

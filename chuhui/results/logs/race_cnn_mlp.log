@@ -1,0 +1,9 @@
+cnn mlp fit 2840 holdout 315 
+ep  1   14s train[rank=1.9554 height=0.0534 overlap=0.0001 bond=0.0254] holdout:pick[299 0.0485] +height[299 0.0518]
+ep 10   14s train[rank=1.3137 height=0.0497 overlap=0.0001 bond=0.0244] holdout:pick[306 0.0413] +height[306 0.0417]
+ep 20   13s train[rank=1.2593 height=0.0496 overlap=0.0001 bond=0.0245] holdout:pick[307 0.0428] +height[307 0.0430]
+ep 30   12s train[rank=1.2303 height=0.0491 overlap=0.0001 bond=0.0243] holdout:pick[309 0.0424] +height[309 0.0428]
+ep 40   12s train[rank=1.2058 height=0.0489 overlap=0.0001 bond=0.0242] holdout:pick[310 0.0427] +height[310 0.0428]
+ep 50   12s train[rank=1.1905 height=0.0485 overlap=0.0001 bond=0.0243] holdout:pick[308 0.0427] +height[308 0.0426]
+ep 60   12s train[rank=1.1828 height=0.0483 overlap=0.0001 bond=0.0241] holdout:pick[309 0.0429] +height[309 0.0428]
+done

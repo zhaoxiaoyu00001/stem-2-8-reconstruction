@@ -54,6 +54,15 @@ def estimate(obs,lib):
 def infer(image,q,mode):
  from engine import generate_candidates,physical,finish,query,pd,standard,lib,make_frame,fields,info,calc,joblib,dest,infer as rank
  from pymatgen.core import Lattice
+ if mode=='PICK' and q:
+  # Learned picker (runtime/16_learned_picker): B3 top-10 with B3+H3 heights, chosen by LightGBM
+  try:
+   sys.path.insert(0,str(W/'16_learned_picker'));import picker
+   for c in picker.ranked(image,q):
+    out=dict(lattice=c['lattice'],frac=c['frac'],elements=c['elements'],uid=c.get('uid'),scorer='PICK',formula=q)
+    try:check(out);return out
+    except ValueError:continue
+  except Exception:traceback.print_exc()
  data=generate_candidates(image,q)
  if not q:
   q=estimate(data['periods'],lib)
@@ -81,7 +90,7 @@ def infer(image,q,mode):
 def main():
  parser=argparse.ArgumentParser()
  parser.add_argument('manifest',type=Path);parser.add_argument('folder',type=Path)
- parser.add_argument('--formula',action='store_true');parser.add_argument('--mode',choices=['H3','ML2'],default='H3')
+ parser.add_argument('--formula',action='store_true');parser.add_argument('--mode',choices=['PICK','H3','ML2'],default='PICK')
  parser.add_argument('--final',action='store_true');parser.add_argument('--rules-confirmed',action='store_true')
  a=parser.parse_args()
  if a.final and not a.rules_confirmed:parser.error('Confirm official input and format rules first')

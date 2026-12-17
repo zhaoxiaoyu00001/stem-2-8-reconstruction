@@ -1,0 +1,15 @@
+run,matched,rmse,a_mae,b_mae,c_mae,under_0_1
+00 Leader MicroscopyGPT (published),272,0.1098,0.3358,0.4009,0.6174,156
+01 old B3+H3 (team original),325,0.0854,0.2004,0.2247,0.2728,255
+02 B3 alone,324,0.0984,0.2004,0.2247,0.6914,231
+03 B3+H3 + forward-image switch,321,0.0824,0.2054,0.2261,0.2773,256
+04 LightGBM picker 2209,343,0.0388,0.1862,0.2165,0.2444,318
+"05 LightGBM picker 3155, predict.py",344,0.0377,0.1858,0.2084,0.2343,323
+06 LightGBM sample-hidden practice,344,0.0382,0.1858,0.2084,0.2366,324
+07 LightGBM + CNN features,345,0.0375,0.1862,0.2165,0.2298,323
+08 NN none + set + height corr.,343,0.0375,0.1922,0.249,0.2256,323
+09 NN none + mlp + height corr.,344,0.0367,0.2036,0.2969,0.2286,324
+10 NN fourier + set + height corr.,343,0.0371,0.2011,0.2716,0.2266,323
+11 NN cnn + mlp + height corr.,345,0.0373,0.1901,0.273,0.2216,323
+12 NN cnn + set + height corr.,345,0.0363,0.1897,0.26,0.2291,326
+13 NN gnn + set + height corr.,342,0.0356,0.201,0.2869,0.2437,322

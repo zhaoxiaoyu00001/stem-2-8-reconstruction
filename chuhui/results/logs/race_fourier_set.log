@@ -1,0 +1,11 @@
+fourier set fit 2840 holdout 315 
+/home/chenchuhuihu/hackthon/learning_based/physnet/train.py:126: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.set=nn.TransformerEncoder(nn.TransformerEncoderLayer(d,4,2*d,.1,batch_first=True,norm_first=True),2) if HEAD=='set' else None
+ep  1    5s train[rank=2.1335 height=0.0575 overlap=0.0001 bond=0.0253] holdout:pick[303 0.0485] +height[303 0.0538]
+ep 10    5s train[rank=1.3617 height=0.0511 overlap=0.0001 bond=0.0246] holdout:pick[308 0.0430] +height[308 0.0455]
+ep 20    5s train[rank=1.3016 height=0.0501 overlap=0.0001 bond=0.0245] holdout:pick[309 0.0431] +height[309 0.0446]
+ep 30    5s train[rank=1.2686 height=0.0497 overlap=0.0001 bond=0.0243] holdout:pick[309 0.0427] +height[309 0.0439]
+ep 40    5s train[rank=1.2318 height=0.0493 overlap=0.0001 bond=0.0244] holdout:pick[308 0.0433] +height[308 0.0443]
+ep 50    5s train[rank=1.2038 height=0.0488 overlap=0.0001 bond=0.0243] holdout:pick[309 0.0421] +height[309 0.0429]
+ep 60    4s train[rank=1.1972 height=0.0484 overlap=0.0001 bond=0.0242] holdout:pick[309 0.0421] +height[309 0.0427]
+done

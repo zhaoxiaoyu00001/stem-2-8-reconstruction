@@ -1,0 +1,7 @@
+{'fit': 2840, 'holdout': 315, 'test': 352}
+fold 1 trained on 2236 images in 373 s
+fold 4 trained on 2238 images in 369 s
+fold 0 trained on 2313 images in 382 s
+fold 2 trained on 2291 images in 378 s
+fold 3 trained on 2282 images in 381 s
+saved 35070 candidate scores

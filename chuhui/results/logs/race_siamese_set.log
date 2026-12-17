@@ -1,0 +1,11 @@
+siamese set fit 2840 holdout 315 
+/home/chenchuhuihu/hackthon/learning_based/physnet/train.py:126: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  s.set=nn.TransformerEncoder(nn.TransformerEncoderLayer(d,4,2*d,.1,batch_first=True,norm_first=True),2) if HEAD=='set' else None
+ep  1   25s train[rank=2.2171 height=0.0617 overlap=0.0001 bond=0.0263] holdout:pick[292 0.0521] +height[292 0.0573]
+ep 10   24s train[rank=1.3342 height=0.0516 overlap=0.0001 bond=0.0247] holdout:pick[305 0.0434] +height[305 0.0452]
+ep 20   22s train[rank=1.2824 height=0.0508 overlap=0.0001 bond=0.0247] holdout:pick[306 0.0442] +height[306 0.0451]
+ep 30   22s train[rank=1.2400 height=0.0499 overlap=0.0001 bond=0.0244] holdout:pick[305 0.0426] +height[305 0.0432]
+ep 40   21s train[rank=1.2153 height=0.0494 overlap=0.0001 bond=0.0244] holdout:pick[309 0.0433] +height[309 0.0448]
+ep 50   21s train[rank=1.1956 height=0.0488 overlap=0.0001 bond=0.0244] holdout:pick[309 0.0436] +height[309 0.0443]
+ep 60   21s train[rank=1.1883 height=0.0485 overlap=0.0001 bond=0.0244] holdout:pick[309 0.0435] +height[309 0.0440]
+done

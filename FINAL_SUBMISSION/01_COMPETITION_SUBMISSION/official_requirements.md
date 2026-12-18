@@ -12,8 +12,8 @@ Sources:
 |---|---|---|---|---|
 | A1 | Deadline December 17, 2026, 11:59 PM EST (= 10:59 PM machine time −06:00) | S1, S2, S3 | — | team lead to submit |
 | A2 | One form per team per challenge; all solutions in a single submission | S1 | — | team lead (the form/portal was "updated soon" on S3, so check it) |
-| A3 | Short video, about 2 minutes, explaining the approach and results | S1, S3 | Storyboard and script in `05_SLIDES_AND_VIDEO_KIT/` | **to be produced by team members** (the older `Final_Submission/STEM_2_8.mov` predates the LightGBM freeze and the test evaluation, so it is outdated) |
-| A4 | 1–2 page project summary ("Google docs preferred", S3) | S1, S3 | Writing kit in `04_REPORT_WRITING_KIT/` | **to be written by team members** (the older `project_summary.pdf` is outdated) |
+| A3 | Short video, about 2 minutes, explaining the approach and results | S1, S3 | `Team_CrystalForge_Video.mov` (Release `physstem-recon-final-v1`; see `00_FINAL_DELIVERABLES/README.md`) | **done** |
+| A4 | 1–2 page project summary ("Google docs preferred", S3) | S1, S3 | `00_FINAL_DELIVERABLES/CrystalForge_Submission_Report.pdf` (+ DOCX) | **done** |
 | A5 | Publicly accessible link to the final code (specific GitHub commit, ZIP file or notebook), including a README | S1 | This branch `final-submission` (commit id in the top-level README) plus Release `physstem-recon-final-v1` | ready once pushed; the repository is public |
 | A6 | Submissions that are not publicly accessible may be deemed ineligible | S1 | Public repository | OK |
 | A7 | Task: 3,155 train / 352 test; full structure; a MAE < 0.3 Å and RMSD < 0.1 Å targets; csv.zip; scripts; container or Conda environment | TS (paraphrase only) | `predictions/submission_independent_run.csv.zip`, `run_inference/`, `environment/` | delivered. The unit and aggregation of the 0.1 target are **not confirmed** |

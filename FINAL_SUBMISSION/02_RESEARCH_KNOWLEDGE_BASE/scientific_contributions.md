@@ -18,7 +18,7 @@ Each contribution is listed with the evidence for it and its limits. Use the wor
 - **Limits:** the result is a prior, not a measurement.
 
 ## C4. Identifiability analysis of the reconstruction problem
-- **What:** we verified the official simulator directly. z has no effect at all (image change exactly 0). Same-element atoms in one column are deposited once; different elements add. Hence z and the order within a column are **strictly** unidentifiable *for this simulator* (Figure 12).
+- **What:** we verified the official simulator directly. z has no effect at all (image change exactly 0). Same-element atoms in one column are deposited once; different elements add. Hence z and the order within a column are **strictly** unidentifiable *for this simulator* (Figure 2).
 - **Evidence (test, aggregate; single local evaluation, not formally authorised):** among the 343 registered structures, the mean out-of-plane error is 0.153 Å vs an in-plane error of 0.038 Å. IX-F failure analysis (31 non-random failures): 14 are empirically projection-degenerate, 12 had image information that the model did not use, and 26 of 31 are generation failures.
 - **Limits:** these are properties of the simplified simulator, not of real STEM. The 14 degenerate cases are an empirical classification, not 14 separate proofs.
 

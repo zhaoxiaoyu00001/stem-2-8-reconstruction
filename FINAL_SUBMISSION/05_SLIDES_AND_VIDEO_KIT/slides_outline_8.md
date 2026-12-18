@@ -5,10 +5,10 @@
 **2. The problem.** Input: one STEM image + reduced formula. Output: full periodic crystal. Figure 1.
 Note: "The image shows columns, not heights."
 
-**3. Why it is hard: the projection removes z.** Figure 12 (three different structures, identical images). Figure 3 optional.
+**3. Why it is hard: the projection removes z.** Figure 2 (three different structures, identical images). Figure 3 optional.
 Note: "In the official simulator intensity does not depend on z; same-element atoms in a column count once. This is a simulator property; real STEM can carry some depth information."
 
-**4. Our pipeline.** Figure 2.
+**4. Our pipeline.** Figure 1.
 - B3 physics candidates (lattice, columns, elements, Wyckoff templates);
 - H3 heights;
 - LightGBM ranking of the Top-10 with 55 features.
@@ -16,7 +16,7 @@ Note: "In the official simulator intensity does not depend on z; same-element at
 **5. Physics constraints built in.** Figure 5.
 - periodicity, stoichiometry, symmetry/Wyckoff orbits, distances/coordination, forward-image consistency.
 
-**6. What each stage adds (internal Validation, not independent).** Figure 7.
+**6. What each stage adds (internal Validation, not independent).** Figure 6.
 - 0.510 → 0.435 → 0.185 Å mean RMSD;
 - strict hits 130 → 200 → 231 of 473;
 - −57.3 % (paired) from the learned ranker.

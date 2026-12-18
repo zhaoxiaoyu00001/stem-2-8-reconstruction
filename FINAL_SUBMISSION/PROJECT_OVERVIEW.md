@@ -6,7 +6,7 @@
 - The intensity does **not** depend on atomic height z.
 - Same-element atoms in one column are counted once.
 
-So out-of-plane structure is not identifiable from the image (Figure 12) and must come from crystallographic priors.
+So out-of-plane structure is not identifiable from the image (Figure 2) and must come from crystallographic priors.
 
 **Final frozen model.** B3 → H3 → LightGBM 2209.
 - **B3:** physics-guided candidates — lattice + columns + Z-weighted elements + Wyckoff templates from 2209 Training structures + physics score; Top-10 kept.

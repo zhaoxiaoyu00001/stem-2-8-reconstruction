@@ -2,6 +2,9 @@
 
 Branch `final-submission` of https://github.com/zhaoxiaoyu00001/stem-2-8-reconstruction
 
+## Final deliverables
+The report, the slides and a link to the video are in [`00_FINAL_DELIVERABLES/`](00_FINAL_DELIVERABLES/). The 12 numbered figures and their physical meaning are listed in the repository [`README.md`](../README.md).
+
 ## Which file do I need?
 | If you need to… | Open |
 |---|---|

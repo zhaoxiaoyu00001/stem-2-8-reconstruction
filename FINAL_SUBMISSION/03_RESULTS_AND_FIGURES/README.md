@@ -10,7 +10,7 @@ All numbers in this folder come from completed computations; each row or caption
 | `error_distribution.csv` | Cartesian RMSD bins on the test set | 352 (the `unregistered` bin is included) |
 | `failure_statistics.csv` | IX-F post-test failure-mechanism counts | 31 failures **selected non-randomly** + 10 controls; diagnostic labels |
 | `dataset_statistics.csv`, `physical_constraints.csv` | Dataset facts (Training 3155); constraint inventory A–M with in-final-model flags | — |
-| `figures/` | Figures 1–13 as PNG (300 dpi; Fig 13 at 150 dpi) and PDF | — |
+| `figures/` | 12 numbered figures F01–F12 (PNG + PDF); see the figure table in the repository README | — |
 | `figure_captions/` | One Markdown caption per figure, with provenance | — |
 | `source_data/` | Data behind each figure, plus `scripts/` that regenerate them | — |
 
@@ -21,4 +21,6 @@ All numbers in this folder come from completed computations; each row or caption
 - **ORACLE** rows choose candidates using the truth. They are diagnostic upper bounds, not achievable predictions.
 
 ## Public-material rule
-None of these figures shows official test ground truth. Figures 8–11 show only test **aggregate** statistics. Figure 13 uses internal Validation cases; Figures 1, 3, 5 and 12 use Training samples.
+None of these figures shows official test ground truth. Figures 8–11 show only test **aggregate** statistics. F07d uses an internal Validation case; F02, F03 and F05 use Training samples.
+
+`machine_learning/` holds the per-sample source data and the script for F07 and F12. The scripts in `source_data/scripts/` still write the earlier file names (Figure_03 → F03, Figure_04 → F04, Figure_05 → F05, Figure_07 → F06, Figure_08 → F08, Figure_09 → F09, Figure_10 → F10, Figure_11 → F11, Figure_12 → F02).

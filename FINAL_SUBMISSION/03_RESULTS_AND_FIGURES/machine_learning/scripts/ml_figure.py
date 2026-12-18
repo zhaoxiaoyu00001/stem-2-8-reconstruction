@@ -24,7 +24,7 @@ SRC = dict(
     et_pred=T/'06ML_independent_machine_learning/06_thickness_regression/validation_B3_ET.csv',
     bh3_detail=T/'Chuhui_Integration_Audit/validation_detail.csv',
     lgbm_detail=T/'Chuhui_Integration_Audit/picker_detail.csv',
-    importance=T/'Phase_X_Final_Submission/FINAL_SUBMISSION/03_RESULTS_AND_FIGURES/source_data/Figure_06_feature_importance_top15.csv',
+    importance=T/'Phase_X_Final_Submission/FINAL_SUBMISSION/02_RESEARCH_KNOWLEDGE_BASE/feature_importance_2209_booster.csv',
     val110=T/'Phase_X_Final_Submission/_figsrc/val_work/val_110.json',
     tr800_cand=T/'Phase_IX_Independent_Training/04_oof_candidate_cache/reuse800/*.parquet',
     tr800_oof=T/'Phase_IX_Independent_Training/08_training_readiness/frozen_round1/round1_oof_scores.parquet',
@@ -103,7 +103,7 @@ def build():
         'c': ('Cell length c = h + vacuum (H3)', 'Out-of-plane geometry'),
         'B3_rank': ('Physics (B3) rank', 'Physics-based ranking'),
         'rank_in': ('Physics (B3) rank, duplicate input', 'Physics-based ranking')}
-    F = pd.read_csv(SRC['importance'])
+    F = pd.read_csv(SRC['importance']).sort_values('gain_share', ascending=False).head(15).reset_index(drop=True)
     F['physical_name'] = F.feature.map(lambda k: names[k][0]); F['category'] = F.feature.map(lambda k: names[k][1])
     F = F.rename(columns={'gain_share': 'normalised_gain_share_of_all_55', 'split': 'n_splits'})
     F.to_csv(SD/'panel_c_feature_importance_top15.csv', index=False)

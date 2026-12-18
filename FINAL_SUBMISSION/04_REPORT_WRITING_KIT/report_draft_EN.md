@@ -3,10 +3,10 @@
 **Team:** 待补充 · **Challenge:** ML for Microscopy Hackathon 3, Task 2.8 · **Code:** https://github.com/zhaoxiaoyu00001/stem-2-8-reconstruction/tree/final-submission (frozen model: Release `physstem-recon-final-v1`)
 
 ## 1. Problem
-Each sample provides one simulated STEM image (256 × 256 px, ~0.05 Å/px) of a 2D material and a question text that contains its reduced formula. The goal is the full periodic crystal: lattice, species, atom count and fractional coordinates. This is an inverse problem. The projection keeps the lattice, the column positions and a Z-dependent column intensity, but it discards atomic heights and the order of atoms along each column. We verified that, in the official simulator, image intensity does not depend on z at all, and that same-element atoms in one column are deposited once (Fig. 12). Out-of-plane structure therefore cannot be read from the image. It has to be inferred from crystallographic and chemical knowledge.
+Each sample provides one simulated STEM image (256 × 256 px, ~0.05 Å/px) of a 2D material and a question text that contains its reduced formula. The goal is the full periodic crystal: lattice, species, atom count and fractional coordinates. This is an inverse problem. The projection keeps the lattice, the column positions and a Z-dependent column intensity, but it discards atomic heights and the order of atoms along each column. We verified that, in the official simulator, image intensity does not depend on z at all, and that same-element atoms in one column are deposited once (Fig. 2). Out-of-plane structure therefore cannot be read from the image. It has to be inferred from crystallographic and chemical knowledge.
 
 ## 2. Method
-Our frozen pipeline (Fig. 2) has three stages.
+Our frozen pipeline (Fig. 1) has three stages.
 
 **(i) B3 — physics-guided candidates.**
 - Sub-pixel column detection and lattice detection by autocorrelation and Fourier peaks, with 14 plane-group fits.
@@ -19,7 +19,7 @@ Our frozen pipeline (Fig. 2) has three stages.
 **(iii) Learned ranking.** A LightGBM LambdaRank model (400 trees, 55 features) chooses one of the Top-10. It was trained on about 22,000 candidates from the 2209 Training images, with graded StructureMatcher labels. The features describe image fit, forward-simulation agreement, layer chemistry, library layer-order priors, and differences relative to the best-ranked candidate.
 
 ## 3. Results
-**Internal Validation** (473 samples, formula-grouped, reused during development so not independent; local Cartesian metric; Fig. 7):
+**Internal Validation** (473 samples, formula-grouped, reused during development so not independent; local Cartesian metric; Fig. 6):
 
 | Stage | Mean Cartesian RMSD | Strict hits (< 0.1 Å) |
 |---|---|---|

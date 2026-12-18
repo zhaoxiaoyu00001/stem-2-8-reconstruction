@@ -1,6 +1,6 @@
 # 05 — Slides and video kit
 
-Official requirement: a **~2-minute video**. Slides are our recommended way to make it; they are not themselves required. The old `project_summary.pdf`, `STEM_2_8.mov` and the old Figures 1–6 are **outdated**; do not reuse their numbers.
+**Final slides and video are in `../00_FINAL_DELIVERABLES/` (video on the Release). This kit is the preparation material.** Official requirement: a **~2-minute video**. Slides are our recommended way to make it; they are not themselves required. The old `project_summary.pdf`, `STEM_2_8.mov` and the old Figures 1–6 are **outdated**; do not reuse their numbers.
 
 | File | Use |
 |---|---|

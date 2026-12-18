@@ -40,7 +40,7 @@ The image does **not** directly contain:
 | Element of each column | inferred from intensity plus the formula constraint |
 | z coordinates, layer order, thickness h, vacuum v, c | inferred from crystallographic templates and learned priors; **not** observable in the official simulator (see 3.3) |
 
-**Why a single projection is not unique.** In the organisers' simulator, intensity depends only on x, y and the element. Two structures that differ only in z, or only in the order of different atoms within a column, give **identical** images (Figure 12: maximum image difference exactly 0). So the problem has no unique solution without prior knowledge, and we use crystallographic constraints plus a learned ranking to choose among plausible structures.
+**Why a single projection is not unique.** In the organisers' simulator, intensity depends only on x, y and the element. Two structures that differ only in z, or only in the order of different atoms within a column, give **identical** images (Figure 2: maximum image difference exactly 0). So the problem has no unique solution without prior knowledge, and we use crystallographic constraints plus a learned ranking to choose among plausible structures.
 
 ## 3.2 Dataset
 
@@ -158,7 +158,7 @@ The LightGBM ranker was designed and trained by teammate **chuhui** (feature des
 
 The full dictionary with exact definitions is [`feature_dictionary_55.csv`](feature_dictionary_55.csv) (待补充 if not yet uploaded; source `_facts/feature_dictionary_55.csv`). Four features are constant in the training table: scatter_term, cnt_sig_el, p_sig_el_d1, p_sig_el_dmin.
 
-**Top features by split-gain share:** fit_rmse_d1 0.190, B3_rank 0.115, cnt_sig_col 0.107, p_sig_col_dmin 0.095, p_sig_col 0.066 (Figure 6c).
+**Top features by split-gain share:** fit_rmse_d1 0.190, B3_rank 0.115, cnt_sig_col 0.107, p_sig_col_dmin 0.095, p_sig_col 0.066 (Figure 7c).
 
 **Why it helps.** The B3 physics score sees the in-plane fit well but is nearly blind to stacking. The ranker combines image fit with learned layer-order and height priors. On Validation it re-picks 203/473 samples.
 
@@ -186,7 +186,7 @@ The full dictionary with exact definitions is [`feature_dictionary_55.csv`](feat
 - **Paired comparison** on the 457 samples registered by both models: B3 + H3 0.436 → LightGBM 0.186 Å, a **57.3 %** reduction. 144 samples improved and 49 got worse; 37 strict hits were rescued and 6 lost.
 - **Training 800 strict OOF** (different split, so do not mix with the table above): B3 top-1 305 strict hits (mean 0.450 Å); independently retrained 2209 replica 359 (0.161 Å); ORACLE Top-10 437 (0.128 Å).
 
-Figure 7 and [`../03_RESULTS_AND_FIGURES/master_metrics.csv`](../03_RESULTS_AND_FIGURES/master_metrics.csv) contain these numbers.
+Figure 6 and [`../03_RESULTS_AND_FIGURES/master_metrics.csv`](../03_RESULTS_AND_FIGURES/master_metrics.csv) contain these numbers.
 
 ### 3.9.2 Official test (352): single local evaluation, not formally authorised
 
@@ -240,13 +240,13 @@ RMSD bins over 352: < 0.05 Å: 77; 0.05–0.1: 83; 0.1–0.2: 100; 0.2–0.5: 61
 Only **4/31** cases had a strict-hit candidate anywhere in the pool (ORACLE; all inside the Top-10).
 
 **Strict vs approximate non-identifiability.**
-- **Strict.** For the official simulator, z and the stacking of same-element atoms are *provably* invisible (∂I/∂z = 0, duplicate-index deposit). Figure 12 shows this with exact zero image difference on a Training structure.
+- **Strict.** For the official simulator, z and the stacking of same-element atoms are *provably* invisible (∂I/∂z = 0, duplicate-index deposit). Figure 2 shows this with exact zero image difference on a Training structure.
 - **Approximate.** The 14 "projection-degenerate" failures are an *empirical* classification: image differences below a noise-based threshold in a common tile. They are **not** each a mathematical proof.
 - **Not all failures are unrecoverable.** 12 cases had distinguishing information in the image.
 
 **Physical tags** (one case can carry several): thickness-only 10; column stacking 7; light-element columns 7; cell size 7; beam multiplicity 2; in-plane registry 1.
 
-Figure 11 shows these statistics. Figure 13 shows **internal Validation** cases (no test truth images are published).
+Figure 11 shows these statistics. Figure 7d shows one **internal Validation** case (no test truth images are published).
 
 ## 3.10 Scientific contributions (stated with their evidence)
 
@@ -286,18 +286,17 @@ The detailed timeline is in `research_timeline.md` (待补充 if not yet uploade
 
 Captions are in [`../03_RESULTS_AND_FIGURES/figure_captions/`](../03_RESULTS_AND_FIGURES/figure_captions/).
 
-| Figure | Topic |
-|---|---|
-| 1 | problem |
-| 2 | pipeline |
-| 3 | forward physics |
-| 4 | dataset |
-| 5 | constraints |
-| 6 | ranking |
-| 7 | ablation |
-| 8 | test metrics |
-| 9 | error distribution |
-| 10 | xy vs z |
-| 11 | failure mechanisms |
-| 12 | projection non-uniqueness |
-| 13 | Validation case studies |
+| Figure | File (`../03_RESULTS_AND_FIGURES/figures/`) | Topic |
+|---|---|---|
+| F01 | `F01_workflow` | Workflow of the frozen model (report Figure 1) |
+| F02 | `F02_projection_nonuniqueness` | Different heights, identical simulated images (report Figure 2) |
+| F03 | `F03_forward_STEM_physics` | Forward model of the official simulator |
+| F04 | `F04_dataset_complexity` | Dataset complexity (Training 3155) |
+| F05 | `F05_physical_constraints` | Physical and crystallographic constraints |
+| F06 | `F06_validation_ablation` | Validation ablation per pipeline stage |
+| F07 | `F07_machine_learning_enhancement` | H3 regression, LightGBM paired gains, feature importance, case #110 |
+| F08 | `F08_official_test_performance` | Official test aggregate metrics |
+| F09 | `F09_test_error_distribution` | Test RMSD distribution |
+| F10 | `F10_inplane_vs_outofplane_error` | In-plane vs out-of-plane error |
+| F11 | `F11_failure_mechanisms` | Failure mechanisms of 31 selected cases |
+| F12 | `F12_training800_OOF_ranking` | Training-800 out-of-fold ranking check |

@@ -7,15 +7,11 @@ This folder only organises and plots results that were already computed. It invo
 ## Files
 | File | Use |
 |---|---|
-| `Figure_ML_Performance.{png,pdf,svg}` | Main 4-panel figure; 7.2 in (≈ 183 mm) wide, PNG at 600 dpi |
-| `Figure_ML_Performance_compact_report.{png,pdf,svg}` | Compact version for the 2-page report (full text width, about half a page high): c only in (a), top 10 features in (c), layer-height plot in (d) |
-| `Figure_ML_Performance_16x9_slides.{png,pdf,svg}` | 13.33 × 7.5 in widescreen version for slides |
-| `Figure_ML_Performance_caption.md` | English caption (generated from the data) |
-| `panels/` | The four panels as separate files |
-| `backup/` | CDF of the paired Validation RMSDs; LightGBM score vs. RMSD for the Top-10 of sample 110 |
-| `Figure_ML_Training800_OOF_error_distribution.*` | Additional figure: Training-800 strict OOF, a **separate experiment** |
-| `source_data/*.csv` | All data behind every panel, per sample |
-| `scripts/ml_figure.py` | Reproduces everything (`TASK28_ROOT=/path/to/Task_2.8 python ml_figure.py`) |
+| `../figures/F07_machine_learning_enhancement.{png,pdf}` | Main 4-panel figure (PNG at 600 dpi) |
+| `../figures/F12_training800_OOF_ranking.{png,pdf}` | Training-800 strict OOF, a **separate experiment** |
+| `../figure_captions/F07_*.md`, `F12_*.md` | English captions |
+| `source_data/*.csv` | All per-sample data behind F07 and F12 |
+| `scripts/ml_figure.py` | Reproduces everything (`TASK28_ROOT=/path/to/Task_2.8 python ml_figure.py`). It also writes compact, 16:9, per-panel and backup variants, which are not kept in the repository. |
 
 ## Data sources (paths relative to Task_2.8/)
 | Panel | Source | Content |
